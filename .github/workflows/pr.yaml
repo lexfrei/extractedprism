@@ -34,11 +34,11 @@ jobs:
           # action's 0.34.1 default (v0.69.1) was yanked: the git tag still
           # exists, so the installer reports "found version" and then 404s on
           # the missing release asset, failing the job deterministically.
-          version: 'v0.76.2'
+          version: 'v0.77.0'
 
       - name: Upload Trivy filesystem results to GitHub Security
         if: (success() || failure()) && github.event.pull_request.head.repo.full_name == github.repository
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           sarif_file: 'trivy-fs-results.sarif'
           category: 'trivy-filesystem'
